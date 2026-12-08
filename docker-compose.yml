@@ -3,7 +3,10 @@ services:
     build:
       context: ./home/frontend
     ports:
-      - "8080:80"
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./home/frontend/certs:/etc/nginx/certs:ro
     depends_on:
       - backend
     restart: unless-stopped
