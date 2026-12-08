@@ -1,0 +1,21 @@
+services:
+  frontend:
+    build:
+      context: ./home/frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./home/backend
+    environment:
+      DB_PATH: /app/data/database.db
+    volumes:
+      - bookdna_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bookdna_data:

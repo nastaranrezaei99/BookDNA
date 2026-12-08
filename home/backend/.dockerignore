@@ -1,0 +1,11 @@
+node_modules
+.git
+.gitignore
+.vscode
+.env
+.env.*
+npm-debug.log*
+data
+database.db-wal
+database.db-shm
+database.db-journal

@@ -33,7 +33,7 @@ function requireLogin(req, res, next) {
 }
 
 const db = new sqlite3.Database(
-    path.join(__dirname, "database.db"),
+    process.env.DB_PATH || path.join(__dirname, "database.db"),
     function (err) {
         if (err) {
             console.error("Database connection error:", err.message);
